@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+data/
+bin/cutout
+.env
+.env.*
+.superpowers/
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts

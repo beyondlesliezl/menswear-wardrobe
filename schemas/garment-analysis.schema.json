@@ -1,0 +1,78 @@
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "简洁准确的中文单品名称，包含颜色与核心品类，如“藏青牛津纺长袖衬衫”"
+    },
+    "category": {
+      "type": "string",
+      "enum": ["outerwear", "top", "inner", "bottom", "footwear", "accessory"]
+    },
+    "subcategory": {
+      "type": "string",
+      "description": "具体细分品类，如 oxford_shirt, chore_jacket, chino, denim, loafer, sneaker, knit_sweater"
+    },
+    "primary_color": {
+      "type": "string",
+      "description": "主色中文描述，如藏青、橄榄绿、燕麦米白、炭灰"
+    },
+    "secondary_colors": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "pattern": {
+      "type": "string",
+      "description": "如 solid, stripe, plaid, herringbone, graphic, knit_texture"
+    },
+    "material": {
+      "type": "string",
+      "description": "材质推测，如 重磅棉、牛津纺、丹宁、羊毛针织、斜纹棉、麂皮"
+    },
+    "fit": {
+      "type": "string",
+      "enum": ["slim", "regular", "relaxed", "oversized"]
+    },
+    "thickness": {
+      "type": "string",
+      "enum": ["thin", "medium", "thick"]
+    },
+    "seasons": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["spring", "summer", "autumn", "winter"]
+      },
+      "minItems": 1
+    },
+    "formality": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "1=居家运动, 2=街头休闲, 3=Smart Casual, 4=商务休闲, 5=正装"
+    },
+    "style_tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "ai_summary": {
+      "type": "string",
+      "description": "1-2句中文造型定位摘要，点出这件单品的版型亮点与搭配潜力"
+    }
+  },
+  "required": [
+    "name",
+    "category",
+    "subcategory",
+    "primary_color",
+    "secondary_colors",
+    "pattern",
+    "material",
+    "fit",
+    "thickness",
+    "seasons",
+    "formality",
+    "style_tags",
+    "ai_summary"
+  ]
+}
